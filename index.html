@@ -497,6 +497,56 @@ button.row .r-main{text-align:left}
 #toast.act.show{pointer-events:auto}#toast .tact{margin-left:6px;padding:5px 12px;border-radius:99px;background:#000;color:#fff;font-weight:800;font-size:12px}
 
 /* stock info */
+.gp2{position:relative;overflow:hidden;margin-top:12px;padding:16px 16px 14px;border-radius:24px;background:linear-gradient(160deg,#0d1412,#0a0a0d 70%);border:1px solid rgba(46,230,120,.18)}
+.gp2::before{content:"";position:absolute;left:-40px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,120,.22),transparent 68%);pointer-events:none}
+.hplus{position:absolute;color:#4dffa0;font-weight:800;text-shadow:0 0 10px rgba(77,255,160,.9);opacity:0;animation:hfloat 4.5s ease-in infinite;pointer-events:none;user-select:none}
+@keyframes hfloat{0%{opacity:0;transform:translateY(14px) scale(.7)}25%{opacity:.85}100%{opacity:0;transform:translateY(-26px) scale(1.1)}}
+.gtop{position:relative;display:flex;align-items:center;gap:12px}
+.hring{flex:none;position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.55);box-shadow:0 0 14px rgba(255,255,255,.18),inset 0 0 12px rgba(255,255,255,.08)}
+.hring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.22);border-right-color:transparent;border-bottom-color:transparent;transform:rotate(-25deg)}
+.hring svg{width:24px;height:24px}
+.gtop .gt{flex:1;min-width:0}.gtop .gt b{display:block;font-size:16px;letter-spacing:.01em}.gtop .gt small{color:var(--muted);font-size:12px}
+.gbig{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1;text-shadow:0 0 16px rgba(77,255,160,.35)}.gbig sup{font-size:14px;font-weight:700;color:var(--muted);margin-left:2px;vertical-align:top;position:relative;top:4px}
+.hline{position:relative;display:flex;align-items:baseline;gap:8px;margin-top:16px;font-weight:800}
+.hline .hp{font-size:13px;letter-spacing:.04em;color:#4dffa0;text-shadow:0 0 10px rgba(77,255,160,.6);white-space:nowrap}.hline .hp i{font-style:normal;margin-right:6px;opacity:.9}
+.hline .hm{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted)}
+.hbar{position:relative;height:9px;margin-top:8px;border-radius:99px;background:linear-gradient(180deg,#5a0a14,#8a1020);box-shadow:inset 0 1px 3px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04)}
+.hfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;transition:width 1.5s cubic-bezier(.22,1,.36,1);background:linear-gradient(180deg,#9dffc6,#2ee66b 55%,#12b64e);box-shadow:0 0 12px rgba(46,230,120,.85),0 0 28px rgba(46,230,120,.45)}
+.hfill::after{content:"";position:absolute;right:-1px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:radial-gradient(circle,#fff 25%,#8dffbd 60%,rgba(77,255,160,0) 72%);filter:drop-shadow(0 0 6px #4dffa0)}
+.hbar.empty .hfill::after{display:none}
+.gp2.done .hbar{background:linear-gradient(180deg,#0d5b30,#12823f)}
+
+.gp2{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--spring)}.gp2:active{transform:scale(.985)}
+.gp2+.gp2 .hfill{transition-delay:.35s}
+.gp2 .gt,.gp2 .gbig,.gp2 .hline{animation:gin .7s var(--ease) both}.gp2 .gbig{animation-delay:.12s}.gp2 .hline{animation-delay:.2s}
+@keyframes gin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hfill{animation:hbreath 2.6s ease-in-out infinite;overflow:visible}
+@keyframes hbreath{0%,100%{box-shadow:0 0 10px rgba(46,230,120,.7),0 0 22px rgba(46,230,120,.35)}50%{box-shadow:0 0 16px rgba(46,230,120,1),0 0 36px rgba(46,230,120,.6)}}
+.hfill::before{content:"";position:absolute;inset:0;border-radius:99px;overflow:hidden;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);background-size:220% 100%;background-position:150% 0;animation:hshine 2.8s ease-in-out 1.6s infinite}
+@keyframes hshine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.hfill::after{animation:htip 1.3s ease-in-out infinite}
+@keyframes htip{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.hring.heart svg{animation:hbeat 1.5s ease-in-out infinite;transform-origin:center}
+@keyframes hbeat{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.22)}24%{transform:scale(1)}34%{transform:scale(1.14)}}
+.hring.chart svg{animation:hbob 2.2s ease-in-out infinite}
+@keyframes hbob{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-1.5px)}}
+.hring::after{animation:hspin 5s linear infinite}
+@keyframes hspin{to{transform:rotate(335deg)}}
+.hring{animation:hglow 2.4s ease-in-out infinite}
+@keyframes hglow{0%,100%{box-shadow:0 0 10px rgba(255,255,255,.14),inset 0 0 10px rgba(255,255,255,.06)}50%{box-shadow:0 0 20px rgba(77,255,160,.45),inset 0 0 14px rgba(77,255,160,.14)}}
+.hring.pop{animation:hpop .5s var(--spring),hglow 2.4s ease-in-out infinite}@keyframes hpop{40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hbar.pop{animation:bpop .55s var(--spring)}@keyframes bpop{35%{transform:scaleY(1.9)}100%{transform:none}}
+.hburst{position:absolute;z-index:5;color:#4dffa0;font-weight:800;text-shadow:0 0 10px rgba(77,255,160,.95);pointer-events:none;animation:hbst .95s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes hbst{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25)}}
+.gp2.done{animation:hdone 2.4s ease-in-out infinite}
+@keyframes hdone{0%,100%{box-shadow:0 0 0 rgba(46,230,120,0)}50%{box-shadow:0 0 26px rgba(46,230,120,.35)}}
+.gp2.done .hp i::before{content:"MAX ";color:#fff;text-shadow:0 0 8px #fff}
+@media(prefers-reduced-motion:reduce){.hfill,.hfill::before,.hfill::after,.hring,.hring::after,.hring svg,.gp2.done{animation:none!important}}
+.gchips{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.gchip{padding:10px 12px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}.gchip.w{grid-column:1/-1}
+.gchip small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}.gchip b{font-size:14.5px}
+.ghint{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.55}
+@media(prefers-reduced-motion:reduce){.hplus{animation:none;opacity:.5}}
 .infocard{margin:14px 0;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,45,70,.1),rgba(255,255,255,.03));border:1px solid rgba(255,45,70,.18)}
 .infocard p{margin:8px 0;font-size:13.5px;line-height:1.65;color:var(--text)}.infocard small{color:var(--muted);font-size:11px}
 .sectag{display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(255,45,70,.16);color:var(--red2);font-size:12px;font-weight:700}
@@ -695,7 +745,7 @@ const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).
 function fmtK(k, v) {
   switch (k) {
     case 'mu': return mu(v); case 'mt': return mt(v); case 'smu': case 'smt': return S.hide ? MASK : sg(x => (k === 'smu' ? mu(x) : mt(x)), v);
-    case 'thb': return thb(v); case 'usd': return usd(v); case 'pct': return pct(v); case 'pct0': return pct(v, 0);
+    case 'thb0': return thb(v, 0); case 'thb': return thb(v); case 'usd': return usd(v); case 'pct': return pct(v); case 'pct0': return pct(v, 0);
     case 'spct': return sg(x => pct(x, 2), v); case 'int': return String(Math.round(v)); case 'fx': return nf(v, 2); case 'd1': return nf(v, 1);
     default: return String(v);
   }
@@ -760,6 +810,41 @@ const fmtMonths = n => n === Infinity ? 'ไม่ลดลง (ผ่อนน�
 /* ================= VIEWS ================= */
 const V = {}, P = {};
 
+
+function heal(panel, e) {
+  const r = panel.getBoundingClientRect(), x = (e.clientX || r.left + r.width / 2) - r.left, y = (e.clientY || r.top + r.height / 2) - r.top;
+  for (let i = 0; i < 9; i++) { const b = document.createElement('span'); b.className = 'hburst'; b.textContent = '+';
+    b.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.round((Math.random() - .5) * 120)}px;--dy:${-Math.round(30 + Math.random() * 70)}px;font-size:${12 + Math.round(Math.random() * 10)}px`;
+    panel.appendChild(b); setTimeout(() => b.remove(), 1000); }
+  const bar = panel.querySelector('.hbar'); if (bar) { bar.classList.remove('pop'); void bar.offsetWidth; bar.classList.add('pop'); }
+  const ring = panel.querySelector('.hring'); if (ring) { ring.classList.remove('pop'); void ring.offsetWidth; ring.classList.add('pop'); }
+  try { navigator.vibrate && navigator.vibrate(12); } catch {}
+}
+const HICON = {
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" fill="#ff3b4e"/><path d="M16.7 13.2v5.2M14.1 15.8h5.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="#4dffa0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + IC.trade + '</svg>' };
+function goalHtml(label, ic, tag, cur, goal, monthly) {
+  const p = goal > 0 ? cur / goal : 0;
+  const left = Math.max(0, goal - cur), done = goal > 0 && left <= 0;
+  let eta = '';
+  if (done) eta = 'ถึงเป้าหมายแล้ว 🎉';
+  else if (left > 0 && monthly > 0) { const n = Math.ceil(left / monthly), d = new Date(); d.setMonth(d.getMonth() + n); eta = `อีก ~${n} เดือน (${d.toLocaleDateString('th-TH', { month: 'short', year: 'numeric' })})<span style="display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px">จากเงินเติม ${thb(monthly, 0)}/เดือน ไม่รวมผลตอบแทน</span>`; }
+  else if (left > 0) eta = 'ใส่เงินเติมต่อเดือน เพื่อดูว่าจะถึงเป้าเมื่อไหร่';
+  const plus = [[50, 66, 0], [62, 60, 1.4], [74, 70, 2.6], [88, 58, .8], [38, 72, 3.4]].map(x => `<span class="hplus" style="left:${x[0]}%;top:${x[1]}px;font-size:${12 + (x[2] * 3 | 0)}px;animation-delay:${x[2]}s">+</span>`).join('');
+  return `<div class="gp2 ${done ? 'done' : ''}" data-heal>${plus}<div class="gtop"><div class="hring ${ic}">${HICON[ic]}</div><div class="gt"><b>${label}</b><small>เป้า ${goal > 0 ? thb(goal, 0) : 'ยังไม่ตั้ง'}</small></div>
+      <div class="gbig num">${goal > 0 ? `<span class="amt" data-k="d1" data-v="${p * 100}">${nf(p * 100, 1)}</span><sup>%</sup>` : '—'}</div></div>
+    <div class="hline"><span class="hp"><i>${tag}</i>+${A('thb0', cur)}</span><span class="hm">${goal > 0 ? '/ ' + thb(goal, 0) : ''}</span></div>
+    <div class="hbar ${p <= 0 ? 'empty' : ''}"><div class="hfill" data-w="${clamp(p, 0, 1) * 100}"></div></div>
+    <div class="gchips"><div class="gchip"><small>มีแล้ว</small><b class="num">${A('thb0', cur)}</b></div><div class="gchip"><small>${done ? 'เกินเป้า' : 'เหลืออีก'}</small><b class="num">${goal > 0 ? A('thb0', done ? cur - goal : left) : '—'}</b></div>
+      ${eta ? `<div class="gchip w"><small>${done ? 'สถานะ' : 'คาดว่าจะถึงเป้า'}</small><b style="font-size:13px">${eta}</b></div>` : ''}</div></div>`;
+}
+function goalsCardHtml(F) {
+  const st = D.settings, any = st.goalReserve > 0 || st.goalInvest > 0;
+  return `<div class="card rise" ${rise(1)}><h3>เป้าหมายการเงิน <a data-form="goals">${any ? 'แก้ไข ›' : 'ตั้งเป้า ›'}</a></h3>
+    ${any ? goalHtml('เงินสำรอง', 'heart', 'HP', F.emerg, st.goalReserve, st.planReserve) + goalHtml('พอร์ตลงทุน', 'chart', 'XP', F.portThb, st.goalInvest, st.planInvest)
+      + `<div class="ghint">คำนวณจากยอดจริงในแอพ (พอร์ตใช้ราคาตลาดล่าสุด) เวลาถึงเป้าคิดจากเงินเติม ไม่รวมผลตอบแทน${st.goalsLocal ? '<br>⚠ เป้านี้เก็บเฉพาะเครื่องนี้ — รัน schema_v8.sql ใน Supabase เพื่อให้ตรงกันทุกเครื่อง' : ''}</div>`
+      : `<div class="empty" style="padding:14px 0">ตั้งเป้าเงินสำรองและเป้าพอร์ต เช่น ฿200,000 / ฿1,000,000 แล้วดูแถบพลังและ % ที่ไปถึง</div>`}</div>`;
+}
 V.home = () => {
   const F = fin();
   const parts = [['พอร์ตลงทุน', F.portThb, '#ff2d46'], ['เงินสำรอง', F.emerg, '#ffb547'], ['เงินออมอื่น', F.cash, '#38bdf8']].filter(p => p[1] > 0), tot = F.assets || 1, mx = Math.max(F.assets, F.debt, 1);
@@ -781,7 +866,8 @@ V.home = () => {
     </div>
     <div class="split">${parts.map(p => `<i data-w="${p[1] / tot * 100}" style="background:${p[2]}"></i>`).join('')}</div>
     <div class="keys">${parts.map(p => `<span><b style="background:${p[2]}"></b>${p[0]} ${pct(p[1] / tot, 0)}</span>`).join('') || '<span>ยังไม่มีสินทรัพย์</span>'}</div>`)}
-  <div class="card rise" ${rise(1)}>
+  ${goalsCardHtml(F)}
+  <div class="card rise" ${rise(2)}>
     <h3>สุขภาพการเงิน <a data-form="settings">ตั้งค่า ›</a></h3>
     <div class="score"><div class="ringwrap">${ring(F.score / 100, 104, 10)}<div class="mid"><b>${A('int', F.score)}</b><small>/ 100</small></div></div>
       <div><div class="g">${F.grade}</div><div class="d">คะแนนจาก 4 ข้อ ข้อละ 25 คะแนน</div></div></div>
@@ -1408,6 +1494,12 @@ const FORMS = {
     { name: 'move_date', label: 'วันที่', type: 'date', req: 1 }, { name: 'note', label: 'รายการ', full: 1 }], run: () => { throw new Error('ใช้แก้ไขเท่านั้น'); } }),
   otset: () => ({ title: 'ตั้งเงินเดือน', need: 'ot', extra: `<div class="note full">ใช้คำนวณค่าจ้างต่อชั่วโมง = เงินเดือน ÷ 30 ÷ 8 สำหรับค่า OT</div>`, fields: [
     { name: 'monthly_salary_thb', label: 'เงินเดือน (บาท/เดือน)', type: 'number', value: D.settings.salary || '', req: 1, full: 1 }], run: r => api.upsertSettings({ monthly_salary_thb: r.monthly_salary_thb }) }),
+  goals: () => ({ title: 'ตั้งเป้าหมายการเงิน', table: 'dime_settings', extra: `<div class="note full">ใส่ยอดเป้าหมายเป็นบาท แอพจะแสดงแถบพลัง และ % ที่ไปถึงจากยอดจริง · เงินเติมต่อเดือนใช้ประมาณวันที่จะถึงเป้า (ไม่รวมผลตอบแทน)</div>`, fields: [
+    { name: 'goal_reserve_thb', label: 'เป้าเงินสำรอง (บาท)', type: 'number', value: D.settings.goalReserve || '', ph: '200000' }, { name: 'goal_invest_thb', label: 'เป้าพอร์ตลงทุน (บาท)', type: 'number', value: D.settings.goalInvest || '', ph: '1000000' },
+    { name: 'plan_reserve_thb', label: 'เติมเงินสำรอง/เดือน', type: 'number', value: D.settings.planReserve || '' }, { name: 'plan_invest_thb', label: 'เติมพอร์ต/เดือน', type: 'number', value: D.settings.planInvest || '' }],
+    run: async r => { const row = { goal_reserve_thb: r.goal_reserve_thb || 0, goal_invest_thb: r.goal_invest_thb || 0, plan_reserve_thb: r.plan_reserve_thb || 0, plan_invest_thb: r.plan_invest_thb || 0 };
+      try { await api.upsertSettings(row); store.set('goals', ''); }
+      catch (err) { if (['42703', 'PGRST204', 'PGRST205'].includes(err && err.code)) store.set('goals', JSON.stringify(row)); else throw err; } } }),
   settings: () => ({ title: 'ตั้งค่า', need: 1, extra: `<div class="note full">รายได้/รายจ่ายใช้คำนวณเป้าเงินสำรอง (รายจ่าย × จำนวนเดือน) และคะแนนสุขภาพการเงิน</div>`, fields: [
     { name: 'monthly_income_thb', label: 'รายได้/เดือน (บาท)', type: 'number', value: D.settings.income }, { name: 'monthly_expense_thb', label: 'รายจ่าย/เดือน (บาท)', type: 'number', value: D.settings.expense },
     { name: 'emergency_target_months', label: 'เป้าเงินสำรอง (เดือน)', type: 'number', value: D.settings.targetMonths }, { name: 'fx', label: 'FX THB/USD', type: 'number', value: FX },
@@ -1525,6 +1617,7 @@ function errMsg(err) {
 /* ---------- events ---------- */
 function onClick(e) {
   const q = s => e.target.closest(s); let el;
+  { const hp = q('[data-heal]'); if (hp) heal(hp, e); }
   if ((el = q('[data-gseg]'))) return openGuide(el.dataset.gseg);
   if ((el = q('[data-guide]'))) return openGuide(el.dataset.guide);
   if ((el = q('[data-otday]'))) { const d = el.dataset.otday, i = S.otSel.indexOf(d); if (i >= 0) S.otSel.splice(i, 1); else S.otSel.push(d); S.otSel.sort(); buzz(); return otUpdate(); }
@@ -1833,6 +1926,10 @@ return { reload: nd => { setData(nd); render('n'); } };
   const MISSING = ['42P01', 'PGRST205', 'PGRST200'];   // ตารางยังไม่ถูกสร้าง (ยังไม่ได้รัน schema_v2.sql)
   let app = null, uid = null;
 
+  const goalSet = set => { let L = {}; try { L = JSON.parse(localStorage.getItem('goals') || '{}') || {}; } catch {}
+    const db = { goalReserve: n(set.goal_reserve_thb), goalInvest: n(set.goal_invest_thb), planReserve: n(set.plan_reserve_thb), planInvest: n(set.plan_invest_thb) };
+    if (db.goalReserve > 0 || db.goalInvest > 0) return { ...db, goalsLocal: false };
+    return { goalReserve: n(L.goal_reserve_thb), goalInvest: n(L.goal_invest_thb), planReserve: n(L.plan_reserve_thb), planInvest: n(L.plan_invest_thb), goalsLocal: n(L.goal_reserve_thb) > 0 || n(L.goal_invest_thb) > 0 }; };
   async function load() {
     const q = (t, req = true) => sb.from(t).select('*').limit(5000).then(r => {
       if (r.error && !req && MISSING.includes(r.error.code)) return { data: [], error: null, missing: true };
@@ -1883,7 +1980,7 @@ return { reload: nd => { setData(nd); render('n'); } };
     const snaps = sn.data.map(x => ({ date: x.snap_date, port: n(x.portfolio_thb), net: n(x.net_worth_thb) })).sort((a, b) => a.date.localeCompare(b.date));
     return {
       updated: new Date().toISOString().slice(0, 10), fx: n(set.fx) || 33, contributionThb: n(set.contribution_thb), needsMigration, needsOt, needsPots, needsSnap, pots, snaps,
-      settings: { salary: n(set.monthly_salary_thb), otDays: n(set.ot_days_per_month) || 30, otHrs: n(set.ot_hours_per_day) || 8, income: n(set.monthly_income_thb), expense: n(set.monthly_expense_thb), targetMonths: n(set.emergency_target_months) || 6 },
+      settings: { salary: n(set.monthly_salary_thb), otDays: n(set.ot_days_per_month) || 30, otHrs: n(set.ot_hours_per_day) || 8, income: n(set.monthly_income_thb), expense: n(set.monthly_expense_thb), targetMonths: n(set.emergency_target_months) || 6, ...goalSet(set) },
       holdings: hd.data.map(h => ({ id: h.id, symbol: h.symbol, target: n(h.target), shares: shares[h.symbol] || 0, price: price[h.symbol] || 0 })),
       ot: ot.data.map(o => ({ id: o.id, date: o.work_date, start: String(o.start_time).slice(0, 5), end: String(o.end_time).slice(0, 5), rate: n(o.rate), note: o.note || '' })),
       trades, cashflow, dividends, tax, accounts, debts
