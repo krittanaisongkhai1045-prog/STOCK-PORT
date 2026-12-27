@@ -573,6 +573,27 @@ button.row .r-main{text-align:left}
 .sb2{padding:8px 0}.sb2 .meter{margin:7px 0}.syms{display:flex;gap:6px;flex-wrap:wrap}.syms .fchip{padding:4px 10px;font-size:11.5px}
 
 
+
+/* ===== alerts + calc ===== */
+.alr{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);width:100%;text-align:left}.alr:first-of-type{border-top:0}
+.alr .dot{flex:none}.alr b{display:block;font-size:14px}.alr small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+.alr .tag{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(255,181,71,.14);color:var(--watch);letter-spacing:.03em}
+.alr.bad .tag{background:rgba(255,107,122,.16);color:var(--down)}.alr.ok .tag{background:rgba(52,211,153,.14);color:var(--up)}
+.alrcnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:99px;background:var(--red);color:var(--onacc);font-size:11px;font-weight:800;vertical-align:1px;animation:bellp 2.4s ease-in-out infinite}
+@keyframes bellp{0%,100%{box-shadow:0 0 0 0 rgba(var(--rgb),.5)}50%{box-shadow:0 0 0 6px rgba(var(--rgb),0)}}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cgrid label{display:block;font-size:12px;color:var(--muted)}.cgrid label.full{grid-column:1/-1}
+.cgrid .inp{margin-top:5px;padding:10px 12px;font-size:15px;border-radius:13px}
+.csc{margin-top:14px;padding:14px;border-radius:20px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.csc h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:8px}.csc h4 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cpre{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.cpre button{padding:6px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--muted);transition:all .25s var(--spring)}.cpre button:active{transform:scale(.92)}.cpre button.on{background:rgba(var(--rgb),.16);border-color:var(--red);color:var(--text)}
+.cres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cbox{padding:13px 14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.cbox small{display:block;font-size:11.5px;color:var(--muted)}.cbox b{display:block;font-size:19px;margin-top:3px;letter-spacing:-.02em}.cbox span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.cbox.A{border-color:rgba(255,181,71,.4);box-shadow:0 0 22px rgba(255,181,71,.1)}.cbox.B{border-color:rgba(var(--rgb),.45);box-shadow:0 0 22px rgba(var(--rgb),.12)}
+.cbox.A b{color:#ffc766}.cbox.B b{color:var(--red)}
+.cchart{margin-top:12px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line);padding:10px 8px 4px}.cchart svg{display:block;width:100%;height:auto}
+.cleg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:6px 6px 8px}.cleg i{display:inline-block;width:14px;height:3px;border-radius:3px;vertical-align:middle;margin-right:5px}
+.ctab{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}.ctab th{font-weight:600;color:var(--muted);text-align:right;padding:6px 4px;font-size:11.5px}.ctab th:first-child,.ctab td:first-child{text-align:left}.ctab td{padding:7px 4px;text-align:right;border-top:1px solid var(--line)}
+.cpath{stroke-dasharray:1;stroke-dashoffset:1;animation:cdraw 1.3s var(--ease) forwards}.cpath.d2{animation-delay:.2s}@keyframes cdraw{to{stroke-dashoffset:0}}
 /* ===== theme fx ===== */
 #fxb,#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;--rise:-920px}
 #fxb{z-index:0}#fx{z-index:4}
@@ -891,6 +912,87 @@ const fmtMonths = n => n === Infinity ? 'ไม่ลดลง (ผ่อนน�
 const V = {}, P = {};
 
 
+/* ---------- แจ้งเตือน ---------- */
+const ALR_DEF = { drift: 5, sector: 40, stock: 35, topDay: 0 };
+function alertCfg() { let o = {}; try { o = JSON.parse(store.get('alerts', '{}')) || {}; } catch {} const c = { ...ALR_DEF }; Object.keys(ALR_DEF).forEach(k => { if (o[k] != null && o[k] !== '' && !isNaN(+o[k])) c[k] = +o[k]; }); return c; }
+function alertsList() {
+  const cfg = alertCfg(), out = [], hs = C.hs;
+  if (!hs.length || !C.total) return out;
+  // 1) สัดส่วนเบี่ยงจากเป้า
+  if (cfg.drift > 0) { const d = hs.map(h => ({ h, df: (h.cur - h.target) * 100 })).filter(x => Math.abs(x.df) >= cfg.drift).sort((a, b) => Math.abs(b.df) - Math.abs(a.df));
+    d.slice(0, 3).forEach(({ h, df }) => out.push({ tone: df > 0 ? 'd' : 'b', tag: df > 0 ? 'เกินเป้า' : 'ต่ำกว่าเป้า', ic: df > 0 ? 'ex' : 'trade',
+      t: `${h.symbol} ${df > 0 ? 'สูง' : 'ต่ำ'}กว่าเป้า ${nf(Math.abs(df), 1)} จุด`, d: `ถือ ${pct(h.cur, 1)} · เป้า ${pct(h.target, 1)} — ${df > 0 ? 'ยังไม่ต้องขาย ใช้เงินเติมรอบหน้าซื้อตัวอื่นให้สัดส่วนกลับมา' : 'เงินเติมรอบหน้าควรเน้นตัวนี้'}`, go: 'portfolio:rebalance' }));
+    if (d.length > 3) out.push({ tone: 'c', ic: 'pie', t: `ยังมีอีก ${d.length - 3} ตัวที่สัดส่วนเบี่ยงเกิน ${nf(cfg.drift, 0)} จุด`, d: 'ดูทั้งหมดที่หน้า Rebalance', go: 'portfolio:rebalance' }); }
+  // 2) หุ้นตัวเดียวเกินเพดาน
+  if (cfg.stock > 0) hs.filter(h => h.cur * 100 >= cfg.stock).sort((a, b) => b.cur - a.cur).forEach(h => out.push({ tone: 's', tag: 'ความเสี่ยงกระจุก', ic: 'ex', t: `${h.symbol} ถือ ${pct(h.cur, 1)} ของพอร์ต`, d: `เกินเพดานหุ้นตัวเดียวที่ตั้งไว้ ${nf(cfg.stock, 0)}%`, go: 'portfolio:overview' }));
+  // 3) กลุ่มธุรกิจเกินเพดาน
+  if (cfg.sector > 0) { const m = {}; hs.forEach(h => { const k = sectorOf(h.symbol); if (k.startsWith('อื่นๆ')) return; (m[k] = m[k] || { v: 0, s: [] }); m[k].v += h.value; m[k].s.push(h.symbol); });
+    Object.entries(m).filter(([, x]) => x.v / C.total * 100 >= cfg.sector).sort((a, b) => b[1].v - a[1].v).forEach(([k, x]) => out.push({ tone: 's', tag: 'กลุ่มเกินเพดาน', ic: 'pie', t: `กลุ่ม “${k}” ถือ ${pct(x.v / C.total, 0)}`, d: `${x.s.join(', ')} · เพดานกลุ่มที่ตั้งไว้ ${nf(cfg.sector, 0)}% — ระวังหุ้นที่ราคาขยับพร้อมกัน`, go: 'portfolio:overview' })); }
+  // 4) เตือนวันเติมเงิน
+  if (cfg.topDay >= 1 && cfg.topDay <= 31) { const now = new Date(), ym = today().slice(0, 7), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), day = Math.min(cfg.topDay, dim), dd = day - now.getDate();
+    const bought = D.trades.filter(t => t.action === 'BUY' && t.shares > 0 && (t.date || '').startsWith(ym));
+    const top = [...hs].sort((a, b) => b.gap - a.gap).filter(h => h.gap > 0).slice(0, 2).map(h => h.symbol).join(', ');
+    if (bought.length) out.push({ tone: 'g', ic: 'chk', tag: 'เรียบร้อย', ok: 1, t: `เติมเงินเดือนนี้แล้ว (${bought.length} รายการ)`, d: `รวม ${usd(sumBy(bought, t => t.net))}`, go: 'portfolio:activity' });
+    else if (dd <= 3) out.push({ tone: dd < 0 ? 's' : 'd', ic: 'bell', tag: dd < 0 ? 'เลยกำหนด' : dd === 0 ? 'วันนี้' : `อีก ${dd} วัน`, t: dd < 0 ? `เลยวันเติมเงิน (วันที่ ${day}) มา ${-dd} วัน` : dd === 0 ? 'วันนี้วันเติมเงินประจำเดือน' : `ใกล้วันเติมเงินประจำเดือน (วันที่ ${day})`,
+      d: `ยังไม่มีรายการซื้อเดือนนี้${top ? ` · ตัวที่ขาดมากสุด: ${top}` : ''}`, go: 'portfolio:rebalance' }); }
+  return out;
+}
+function alertsCardHtml() {
+  const L = alertsList(), warn = L.filter(x => !x.ok).length;
+  return `<div class="card rise" ${rise(1)}><h3>แจ้งเตือน${warn ? `<span class="alrcnt">${warn}</span>` : ''} <a data-form="alerts">ตั้งเกณฑ์ ›</a></h3>
+    ${L.length ? L.map(x => `<button class="alr rip ${x.tone === 's' ? 'bad' : x.ok ? 'ok' : ''}" ${x.go ? `data-go="${x.go}"` : ''}><div class="dot ${x.tone}">${svg(x.ic)}</div><div style="flex:1;min-width:0"><b>${x.t}</b><small>${x.d}</small></div>${x.tag ? `<span class="tag">${x.tag}</span>` : ''}</button>`).join('')
+      : `<div class="empty" style="padding:14px 0"><span class="e">✅</span>พอร์ตอยู่ในเกณฑ์ที่ตั้งไว้<br><small style="color:var(--muted)">ตั้งเกณฑ์ได้ที่ “ตั้งเกณฑ์ ›” เช่น เพดานกลุ่มธุรกิจ และวันเติมเงิน</small></div>`}</div>`;
+}
+
+/* ---------- เครื่องคิดเลขดอกเบี้ยทบต้น ---------- */
+function compSim(p0, m, yrs, g, y, tax) {
+  const r = (g + y * (1 - tax)) / 12, pts = [p0]; let v = p0, inv = p0; const inv_ = [p0];
+  for (let i = 1; i <= yrs * 12; i++) { v = v * (1 + r) + m; inv += m; if (i % 12 === 0) { pts.push(v); inv_.push(inv); } }
+  return { pts, inv: inv_, end: v, put: inv, income: v * y * (1 - tax) / 12 };
+}
+const CPRE = { A: [['Covered Call 9%', 0, 9, 15], ['ปันผลโต 3%+7%', 7, 3, 15], ['ปันผล 5% โต 3%', 3, 5, 15]], B: [['โตสูง 12%', 12, 0, 15], ['โต 10%', 10, .5, 15], ['ดัชนี S&P 500', 8, 1.3, 15]] };
+const CST = { p0: null, m: null, yrs: 15, A: [1, 8, 15], B: [10, .5, 15] };
+function openCalc() {
+  const F = fin(); if (CST.p0 == null) CST.p0 = Math.round(F.portThb); if (CST.m == null) CST.m = D.settings.planInvest || 10000;
+  const sc = (k, col, title, hint) => `<div class="csc"><h4><i style="background:${col}"></i>${title}</h4><small style="color:var(--muted);font-size:12px">${hint}</small>
+    <div class="cpre">${CPRE[k].map((x, i) => `<button type="button" data-cpre="${k}:${i}">${x[0]}</button>`).join('')}</div>
+    <div class="cgrid"><label>ราคาโตต่อปี (%)<input class="inp" data-c="${k}0" inputmode="decimal" value="${CST[k][0]}"></label><label>ปันผลต่อปี (%)<input class="inp" data-c="${k}1" inputmode="decimal" value="${CST[k][1]}"></label>
+    <label class="full">ภาษีหัก ณ ที่จ่ายจากปันผล (%)<input class="inp" data-c="${k}2" inputmode="decimal" value="${CST[k][2]}"></label></div></div>`;
+  openSheet(`<h2 class="sh-title">ดอกเบี้ยทบต้น: ปันผล vs เติบโต</h2>
+    <div class="cgrid"><label>เงินต้นเริ่มต้น (บาท)<input class="inp" data-c="p0" inputmode="decimal" value="${CST.p0}"></label><label>เติมทุกเดือน (บาท)<input class="inp" data-c="m" inputmode="decimal" value="${CST.m}"></label>
+    <label class="full">ระยะเวลา: <b id="cyv">${CST.yrs}</b> ปี<input type="range" min="1" max="40" step="1" value="${CST.yrs}" data-c="yrs" style="--p:${(CST.yrs - 1) / 39 * 100}%"></label></div>
+    ${sc('A', '#ffb547', 'A · หุ้นปันผล', 'ปันผลสูง ราคาโตช้า ปันผลถูกนำไปซื้อเพิ่มทุกเดือน')}${sc('B', 'var(--red)', 'B · หุ้นเติบโต', 'ราคาโตสูง ปันผลน้อย กำไรทบอยู่ในราคาหุ้น')}
+    <div id="cout"></div><div class="note" style="margin-top:12px">เป็นการจำลองด้วยสมมติฐานที่ใส่เอง (ผลตอบแทนคงที่ทุกปี ทบรายเดือน ไม่รวมภาษีกำไรจากการขายและค่าธรรมเนียม) ของจริงผันผวนและไม่การันตี ไม่ใช่คำแนะนำลงทุน</div>`);
+  const num = (el, d) => { const v = parseFloat(String(el.value).replace(/,/g, '')); return isNaN(v) ? d : v; };
+  const q = k => sbody.querySelector(`[data-c="${k}"]`);
+  function upd() {
+    if (!q('p0')) return;
+    CST.p0 = Math.max(0, num(q('p0'), 0)); CST.m = Math.max(0, num(q('m'), 0)); CST.yrs = clamp(Math.round(num(q('yrs'), 15)), 1, 40);
+    ['A', 'B'].forEach(k => CST[k] = [0, 1, 2].map(i => clamp(num(q(k + i), 0), -50, 100)));
+    $('#cyv').textContent = CST.yrs; q('yrs').style.setProperty('--p', (CST.yrs - 1) / 39 * 100 + '%');
+    const A = compSim(CST.p0, CST.m, CST.yrs, CST.A[0] / 100, CST.A[1] / 100, CST.A[2] / 100), B = compSim(CST.p0, CST.m, CST.yrs, CST.B[0] / 100, CST.B[1] / 100, CST.B[2] / 100);
+    const W = 320, H = 150, P = { l: 6, r: 6, t: 10, b: 18 }, top = Math.max(A.end, B.end, A.put, 1) * 1.05, X = i => P.l + i / CST.yrs * (W - P.l - P.r), Yy = v => H - P.b - v / top * (H - P.t - P.b);
+    const path = a => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Yy(v).toFixed(1)}`).join('');
+    const ticks = [0, .25, .5, .75, 1].map(f => Math.round(CST.yrs * f)).filter((v, i, a) => a.indexOf(v) === i);
+    const chart = `<div class="cchart"><svg viewBox="0 0 ${W} ${H}"><g stroke="rgba(255,255,255,.07)">${[0, 1, 2, 3].map(i => `<line x1="${P.l}" x2="${W - P.r}" y1="${P.t + i * (H - P.t - P.b) / 3}" y2="${P.t + i * (H - P.t - P.b) / 3}"/>`).join('')}</g>
+      <path d="${path(A.inv)}" fill="none" stroke="#8d8d99" stroke-width="1.6" stroke-dasharray="4 4" pathLength="1"/>
+      <path class="cpath" pathLength="1" d="${path(A.pts)}" fill="none" stroke="#ffb547" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(255,181,71,.6))"/>
+      <path class="cpath d2" pathLength="1" d="${path(B.pts)}" fill="none" stroke="${PAL[0]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(var(--rgb),.6))"/>
+      ${ticks.map(t => `<text x="${X(t)}" y="${H - 4}" fill="#8d8d99" font-size="9" text-anchor="${t === 0 ? 'start' : t === CST.yrs ? 'end' : 'middle'}">${t} ปี</text>`).join('')}</svg>
+      <div class="cleg"><span><i style="background:#ffb547"></i>A ปันผล</span><span><i style="background:${PAL[0]}"></i>B เติบโต</span><span><i style="background:#8d8d99"></i>เงินที่ใส่เอง</span></div></div>`;
+    const win = A.end > B.end ? 'A' : 'B', diff = Math.abs(A.end - B.end), pctD = Math.min(A.end, B.end) > 0 ? diff / Math.min(A.end, B.end) : 0;
+    const yrsRows = [5, 10, 20, 30].filter(y => y < CST.yrs).concat([CST.yrs]);
+    $('#cout').innerHTML = `<div class="cres"><div class="cbox A"><small>A · ปันผล หลัง ${CST.yrs} ปี</small><b>${thb(A.end, 0)}</b><span>ปันผลสุทธิ ≈ ${thb(A.income, 0)}/เดือน</span></div>
+      <div class="cbox B"><small>B · เติบโต หลัง ${CST.yrs} ปี</small><b>${thb(B.end, 0)}</b><span>ผลตอบแทนสุทธิ ≈ ${nf(CST.B[0] + CST.B[1] * (1 - CST.B[2] / 100), 1)}%/ปี</span></div></div>
+      ${chart}
+      <div class="note" style="margin-top:10px"><b>${win === 'A' ? 'A ปันผล' : 'B เติบโต'}</b> มากกว่า ${thb(diff, 0)} (${pct(pctD, 0)}) · เงินที่ใส่เองรวม ${thb(A.put, 0)} → กำไรจากการทบ A ${thb(A.end - A.put, 0)} / B ${thb(B.end - B.put, 0)}<br>ผลตอบแทนสุทธิต่อปี A ≈ ${nf(CST.A[0] + CST.A[1] * (1 - CST.A[2] / 100), 1)}% · B ≈ ${nf(CST.B[0] + CST.B[1] * (1 - CST.B[2] / 100), 1)}% — ตัวเลขนี้ตัดสินผลมากกว่าชนิดหุ้น</div>
+      <table class="ctab"><tr><th>ปีที่</th><th>เงินที่ใส่</th><th>A ปันผล</th><th>B เติบโต</th></tr>${yrsRows.map(y => `<tr><td>${y}</td><td>${thb(A.inv[y], 0)}</td><td>${thb(A.pts[y], 0)}</td><td>${thb(B.pts[y], 0)}</td></tr>`).join('')}</table>`;
+  }
+  sbody.oninput = upd;
+  sbody.onclick = e => { const b = e.target.closest('[data-cpre]'); if (!b) return; const [k, i] = b.dataset.cpre.split(':'), v = CPRE[k][+i]; [1, 2, 3].forEach((_, j) => { q(k + j).value = v[j + 1]; });
+    $$('[data-cpre^="' + k + ':"]', sbody).forEach(x => x.classList.toggle('on', x === b)); upd(); };
+  upd();
+}
 /* ---------- ธีม ---------- */
 const THEMES = { noir: ['ดำแดง', 'ธีมเดิม · ประกายไฟลอยขึ้นช้าๆ พร้อมแสงแดงเคลื่อนไหว', '#000000'],
   neon: ['นีออนเกม', 'เขียวนีออนสไตล์ HUD · ตารางสแกนและเครื่องหมาย + ลอยขึ้น', '#020806'],
@@ -977,6 +1079,7 @@ V.home = () => {
     </div>
     <div class="split">${parts.map(p => `<i data-w="${p[1] / tot * 100}" style="background:${p[2]}"></i>`).join('')}</div>
     <div class="keys">${parts.map(p => `<span><b style="background:${p[2]}"></b>${p[0]} ${pct(p[1] / tot, 0)}</span>`).join('') || '<span>ยังไม่มีสินทรัพย์</span>'}</div>`)}
+  ${alertsCardHtml()}
   ${goalsCardHtml(F)}
   <div class="card rise" ${rise(2)}>
     <h3>สุขภาพการเงิน <a data-form="settings">ตั้งค่า ›</a></h3>
@@ -1005,6 +1108,7 @@ V.home = () => {
   ${snapChartHtml('net', 'ทรัพย์สินสุทธิย้อนหลัง')}
   <button class="tile rip rise" data-go="cash" style="--i:4;width:100%;min-height:0;margin-bottom:14px;flex-direction:row;align-items:center;gap:12px"><div class="ic" style="margin:0">${svg('cash')}</div><div style="flex:1"><b style="font-size:15px">รายรับ-รายจ่าย</b><span class="s" style="display:block">กระปุกเงิน · เหลือรวม ${A('thb', potsTotal())}</span></div></button>
   <button class="tile rip rise" data-go="ot" style="--i:4;width:100%;min-height:0;margin-bottom:14px;flex-direction:row;align-items:center;gap:12px"><div class="ic" style="margin:0">${svg('clock')}</div><div style="flex:1"><b style="font-size:15px">บันทึก OT</b><span class="s" style="display:block">ปฏิทินชั่วโมงล่วงเวลา · ค่า OT เดือนนี้ ${A('thb', otMonthPay())}</span></div></button>
+  <button class="tile rip rise" data-calc style="--i:4;width:100%;min-height:0;margin-bottom:14px;flex-direction:row;align-items:center;gap:12px"><div class="ic" style="margin:0">${svg('trade')}</div><div style="flex:1"><b style="font-size:15px">เครื่องคิดเลขดอกเบี้ยทบต้น</b><span class="s" style="display:block">เทียบหุ้นปันผล vs หุ้นเติบโต พร้อมกราฟ</span></div></button>
   <button class="tile rip rise" data-guide="start" style="--i:5;width:100%;min-height:0;margin-bottom:14px;flex-direction:row;align-items:center;gap:12px"><div class="ic" style="margin:0">${svg('chk')}</div><div><b style="font-size:15px">วิธีใช้งาน &amp; วิธี Rebalance</b><span class="s" style="display:block">อ่านสั้นๆ ก่อนเริ่มใช้</span></div></button>
   <div class="note rise" ${rise(5)}>คะแนนนี้เป็นเกณฑ์อย่างง่ายเพื่อดูภาพรวมเท่านั้น ไม่ใช่คำแนะนำทางการเงิน อัปเดตล่าสุด ${dateTh(D.updated)}</div>`;
 };
@@ -1605,6 +1709,10 @@ const FORMS = {
     { name: 'move_date', label: 'วันที่', type: 'date', req: 1 }, { name: 'note', label: 'รายการ', full: 1 }], run: () => { throw new Error('ใช้แก้ไขเท่านั้น'); } }),
   otset: () => ({ title: 'ตั้งเงินเดือน', need: 'ot', extra: `<div class="note full">ใช้คำนวณค่าจ้างต่อชั่วโมง = เงินเดือน ÷ 30 ÷ 8 สำหรับค่า OT</div>`, fields: [
     { name: 'monthly_salary_thb', label: 'เงินเดือน (บาท/เดือน)', type: 'number', value: D.settings.salary || '', req: 1, full: 1 }], run: r => api.upsertSettings({ monthly_salary_thb: r.monthly_salary_thb }) }),
+  alerts: () => { const c = alertCfg(); return { title: 'ตั้งเกณฑ์แจ้งเตือน', extra: `<div class="note full">ใส่ <b>0</b> เพื่อปิดการเตือนข้อนั้น · เกณฑ์เก็บไว้ในเครื่องนี้ (มือถือกับคอมตั้งแยกกัน)</div>`, fields: [
+    { name: 'drift', label: 'เตือนเมื่อสัดส่วนเบี่ยงจากเป้า (จุด %)', type: 'number', value: c.drift, ph: '5' }, { name: 'stock', label: 'เพดานหุ้นตัวเดียว (% ของพอร์ต)', type: 'number', value: c.stock, ph: '35' },
+    { name: 'sector', label: 'เพดานกลุ่มธุรกิจ (% ของพอร์ต)', type: 'number', value: c.sector, ph: '40' }, { name: 'topDay', label: 'วันเติมเงินประจำเดือน (วันที่ 1–31, 0 = ปิด)', type: 'number', value: c.topDay, ph: '25' }],
+    run: async r => { store.set('alerts', JSON.stringify({ drift: r.drift, stock: r.stock, sector: r.sector, topDay: r.topDay })); } }; },
   goals: () => ({ title: 'ตั้งเป้าหมายการเงิน', table: 'dime_settings', extra: `<div class="note full">ใส่ยอดเป้าหมายเป็นบาท แอพจะแสดงแถบพลัง และ % ที่ไปถึงจากยอดจริง · เงินเติมต่อเดือนใช้ประมาณวันที่จะถึงเป้า (ไม่รวมผลตอบแทน)</div>`, fields: [
     { name: 'goal_reserve_thb', label: 'เป้าเงินสำรอง (บาท)', type: 'number', value: D.settings.goalReserve || '', ph: '200000' }, { name: 'goal_invest_thb', label: 'เป้าพอร์ตลงทุน (บาท)', type: 'number', value: D.settings.goalInvest || '', ph: '1000000' },
     { name: 'plan_reserve_thb', label: 'เติมเงินสำรอง/เดือน', type: 'number', value: D.settings.planReserve || '' }, { name: 'plan_invest_thb', label: 'เติมพอร์ต/เดือน', type: 'number', value: D.settings.planInvest || '' }],
@@ -1730,6 +1838,7 @@ function onClick(e) {
   const q = s => e.target.closest(s); let el;
   if ((el = q('[data-themepick]'))) { const t = el.dataset.themepick; if (t !== curTheme()) { applyTheme(t, e); $$('.thcard', sbody).forEach(c => c.classList.toggle('on', c.dataset.themepick === t)); } return; }
   { const hp = q('[data-heal]'); if (hp) heal(hp, e); }
+  if (q('[data-calc]')) return openCalc();
   if ((el = q('[data-gseg]'))) return openGuide(el.dataset.gseg);
   if ((el = q('[data-guide]'))) return openGuide(el.dataset.guide);
   if ((el = q('[data-otday]'))) { const d = el.dataset.otday, i = S.otSel.indexOf(d); if (i >= 0) S.otSel.splice(i, 1); else S.otSel.push(d); S.otSel.sort(); buzz(); return otUpdate(); }
